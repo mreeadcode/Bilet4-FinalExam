@@ -1,0 +1,62 @@
+﻿@model List<Member>
+
+
+
+@{
+
+    int counter = 0;
+
+}
+
+
+<!-- Begin Page Content -->
+<div class="container-fluid">
+
+
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Members</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @{
+                            foreach (Member member in Model)
+                            {
+                                <tr>
+                                    <th>@(++counter)</th>
+                                    <th>
+                                        <img style="height:60px" src="~/assets/img/@member.Image" alt="Alternate Text" />
+                                    </th>
+                                    <th>@member.FullName</th>
+                                    <th>@member.Designation</th>
+                                    <th>
+                                        <a asp-action="Update" asp-route-id="@member.Id" class="btn btn-primary">Edit</a>
+                                        <a asp-action="Detail" asp-route-id="@member.Id" class="btn btn-secondary">Details</a>
+                                        <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-danger">Delete</a>
+                                    </th>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- /.container-fluid -->
+            </div>
+<!-- End of Main Content -->

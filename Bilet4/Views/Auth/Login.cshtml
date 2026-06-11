@@ -1,0 +1,31 @@
+﻿@using Bilet4.ViewModels.Auth
+
+
+
+@model LoginVM
+
+
+<div class="container" style="padding-top:10%">
+    <form method="post">
+
+
+        <div class="mb-3">
+            <label for="UserNameOrEmail" class="form-label">User Name or Email</label>
+            <input asp-for="UserNameOrEmail" class="form-control">
+            <span asp-validation-for="UserNameOrEmail" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="Password" class="form-label">Password</label>
+            <input asp-for="Password" class="form-control">
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
